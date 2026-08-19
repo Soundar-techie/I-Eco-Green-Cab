@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
@@ -8,6 +8,28 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const navigate = useNavigate();
+  // const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+
+    if (profileOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [profileOpen]);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -62,15 +84,50 @@ export default function Navbar() {
                   {user.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="profile-trigger-name">{user.name}</span>
-                <span className="profile-chevron" aria-hidden="true">⌄</span>
+                {/* <span className="profile-chevron" aria-hidden="true">⌄</span> */}
               </button>
 
-              <div className={`profile-dropdown ${profileOpen ? 'open' : ''}`} role="menu">
-                <NavLink to="/dashboard" onClick={closeMenu} role="menuitem">Dashboard</NavLink>
-                <NavLink to="/profile" onClick={closeMenu} role="menuitem">Profile</NavLink>
-                <NavLink to="/settings" onClick={closeMenu} role="menuitem">Settings</NavLink>
-                <button className="navbar-logout" onClick={handleLogout} role="menuitem">Logout</button>
+              <div className="profile-container" ref={profileRef}>
+
+                <div
+                  className={`profile-dropdown ${profileOpen ? 'open' : ''}`}
+                  role="menu"
+                >
+                  <NavLink
+                    to="/dashboard"
+                    onClick={closeMenu}
+                    role="menuitem"
+                  >
+                    Dashboard
+                  </NavLink>
+
+                  <NavLink
+                    to="/profile"
+                    onClick={closeMenu}
+                    role="menuitem"
+                  >
+                    Profile
+                  </NavLink>
+
+                  <NavLink
+                    to="/settings"
+                    onClick={closeMenu}
+                    role="menuitem"
+                  >
+                    Settings
+                  </NavLink>
+
+                  <button
+                    type="button"
+                    className="navbar-logout"
+                    onClick={handleLogout}
+                    role="menuitem"
+                  >
+                    Logout
+                  </button>
+                </div>
               </div>
+
             </div>
           ) : (
             <>
