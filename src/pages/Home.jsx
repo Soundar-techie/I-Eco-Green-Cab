@@ -4,7 +4,6 @@ import evCars from '../data/evCars';
 import EVCard from '../components/EVCard';
 import ChatAssistant from '../components/ChatAssistant';
 import './Home.css';
-
 const whyEv = [
   { title: 'Zero Tailpipe Emissions', text: 'Every trip runs on electricity, not petrol or diesel - cleaner air for Erode and the towns we serve.' },
   { title: 'Quieter Rides', text: 'No engine noise, no vibration - just a smooth, calm cabin for the whole journey.' },
@@ -66,6 +65,21 @@ const evBrands = [
 ];
 const heroSlides = evCars.slice(2, 6);
 
+const aboutPoints = [
+  {
+    title: 'Eco-first',
+    text: '100% electric fleet, no exceptions.'
+  },
+  {
+    title: 'Local',
+    text: 'Based in Erode, serving all of Tamil Nadu.'
+  },
+  {
+    title: 'Transparent',
+    text: 'One flat fare - no surge, no surprises.'
+  }
+];
+
 function AnimatedStat({ value, prefix = '', suffix = '', label }) {
   const [displayValue, setDisplayValue] = useState(0);
   const statRef = useRef(null);
@@ -101,10 +115,86 @@ function AnimatedStat({ value, prefix = '', suffix = '', label }) {
   );
 }
 
+const carImages = [
+  "/assets/360-view/image1.png",
+  "/assets/360-view/image2.png",
+  "/assets/360-view/image3.png",
+  "/assets/360-view/image4.png",
+  "/assets/360-view/image5.png",
+  "/assets/360-view/image6.png",
+  "/assets/360-view/image7.png",
+  "/assets/360-view/image8.png",
+  
+];
+
+
+
 export default function Home() {
   const featuredCars = evCars.slice(0, 3);
   const [activeSlide, setActiveSlide] = useState(0);
   const [sliderPaused, setSliderPaused] = useState(false);
+
+  const [currentFrame, setCurrentFrame] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+
+  const changeFrame = (movement) => {
+    setCurrentFrame((prev) => {
+      let next = prev + movement;
+
+      if (next < 0) {
+        next = carImages.length - 1;
+      }
+
+      if (next >= carImages.length) {
+        next = 0;
+      }
+
+      return next;
+    });
+  };
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setStartX(e.clientX);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+
+    const difference = e.clientX - startX;
+
+    if (Math.abs(difference) > 15) {
+      changeFrame(difference > 0 ? -1 : 1);
+      setStartX(e.clientX);
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleTouchStart = (e) => {
+    setIsDragging(true);
+    setStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!isDragging) return;
+
+    const currentX = e.touches[0].clientX;
+    const difference = currentX - startX;
+
+    if (Math.abs(difference) > 15) {
+      changeFrame(difference > 0 ? -1 : 1);
+      setStartX(currentX);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+  };
+
 
   useEffect(() => {
     if (sliderPaused) return undefined;
@@ -217,6 +307,7 @@ export default function Home() {
         </div>
       </section>
 
+
       <section className="brand-showcase" aria-labelledby="brand-showcase-title" data-reveal>
         <div className="container">
           <div className="brand-showcase-heading motion-reveal">
@@ -260,7 +351,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" data-reveal>
+      {/* <section className="section" data-reveal>
         <div className="container">
           <div className="about-split motion-reveal">
             <div>
@@ -280,6 +371,87 @@ export default function Home() {
               <div className="about-point motion-shimmer"><strong>Local</strong><p>Based in Erode, serving all of Tamil Nadu.</p></div>
               <div className="about-point motion-shimmer"><strong>Transparent</strong><p>One flat fare - no surge, no surprises.</p></div>
             </div>
+          </div>
+        </div>
+      </section> */}
+
+
+      <section className="section" data-reveal>
+        <div className="container">
+
+          <div className="about-split motion-reveal">
+
+            <div className="about-content">
+              <span className="eyebrow">About Us</span>
+
+              <h2>
+                Built around one idea: cab travel shouldn't cost the environment.
+              </h2>
+
+              <p>
+                I Eco Green Cab started in Erode with a simple goal - make
+                electric mobility the easy choice for everyday travel across
+                Tamil Nadu. Every car we run is fully electric, every driver
+                is trained on EV handling, and every ride keeps a little more
+                pollution out of the air.
+              </p>
+
+              <Link to="/about" className="btn btn-outline">
+                Read Our Story
+              </Link>
+            </div>
+
+            <div className="car-360-wrapper motion-shimmer">
+
+              <div className="car-360-header">
+                <span>360° VIEW</span>
+                <small>Drag to explore</small>
+              </div>
+
+              <div className="car-360-viewer">
+                <img
+                  src={carImages[currentFrame]}
+                  alt="I Eco Green Cab electric car 360 view"
+                  draggable="false"
+                  onMouseDown={handleMouseDown}
+                  onMouseMove={handleMouseMove}
+                  onMouseUp={handleMouseUp}
+                  onMouseLeave={handleMouseUp}
+                  onTouchStart={handleTouchStart}
+                  onTouchMove={handleTouchMove}
+                  onTouchEnd={handleTouchEnd}
+                />
+
+                <div className="car-360-overlay">
+                  <span>↔</span>
+                  <p>Drag to rotate</p>
+                </div>
+              </div>
+
+              <div className="car-360-dots">
+                {carImages.map((_, index) => (
+                  <span
+                    key={index}
+                    className={index === currentFrame ? "active" : ""}
+                  />
+                ))}
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div className="about-points">
+            {aboutPoints.map((item) => (
+              <div
+                key={item.title}
+                className="about-point card motion-shimmer"
+              >
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

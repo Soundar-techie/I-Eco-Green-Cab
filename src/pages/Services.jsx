@@ -32,7 +32,10 @@ const services = [
 
 export default function Services() {
   return (
-    <div>
+    <div
+      style={{ backgroundImage: "linear-gradient(rgba(53, 64, 55, 0.9), rgba(246, 250, 247, 0.96)), url('/assets/cars/home-bg.png')" }}
+
+    >
       <div className="page-header">
         <h1>Our Services</h1>
         <p>Everything we offer runs on electricity - here's what you can book with us.</p>

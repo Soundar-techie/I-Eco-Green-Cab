@@ -83,7 +83,7 @@ export default function BookCab() {
   return (
     <div
       className="book-page"
-      style={{ backgroundImage: "linear-gradient(rgba(246, 250, 247, 0.9), rgba(246, 250, 247, 0.96)), url('/assets/cars/home-bg.png')" }}
+      style={{ backgroundImage: "linear-gradient(rgba(20, 70, 32, 0.9), rgba(64, 76, 67, 0.96)), url('/assets/cars/home-bg.png')" }}
     >
       <div className="page-header">
         <h1>Book a Cab</h1>
@@ -163,9 +163,7 @@ export default function BookCab() {
               </div>
             </div>
 
-            <button type="submit" className="btn btn-primary btn-block book-submit">
-              Continue to Confirm &amp; Pay
-            </button>
+
           </form>
 
           <aside className="book-sidebar">
@@ -197,6 +195,10 @@ export default function BookCab() {
               </div>
             </div>
           </aside>
+          
+          <button type="submit" className="btn btn-primary btn-block book-submit">
+            Continue to Confirm &amp; Pay
+          </button>
         </div>
       </section>
     </div>
