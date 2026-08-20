@@ -43,9 +43,9 @@ const evCars = [
     tagline: 'Our most popular SUV - spacious and comfortable for families.',
   },
   {
-    id: 'mg-comet-ev',
+    id: 'mg-astor-ev',
     name: 'MG Comet EV',
-    image: '/assets/cars/comet-ev.png',
+    image: '/assets/cars/mg-astor-ev.png',
     seats: 4,
     battery: '17.3 kWh',
     range: 'Up to 230 km (claimed)',

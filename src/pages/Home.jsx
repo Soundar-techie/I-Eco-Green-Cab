@@ -63,7 +63,7 @@ const evBrands = [
     logo: '/assets/logos/citroen.png',
   },
 ];
-const heroSlides = evCars.slice(2, 6);
+const heroSlides = evCars.slice(1, 6);
 
 const aboutPoints = [
   {
